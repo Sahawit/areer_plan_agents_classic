@@ -1,39 +1,37 @@
-#```yaml
 analyze_profile_task:
   description: >
-    Analyze the learner profile: {learner_profile}.
-    The target career is {target_career}.
-    Identify strengths, weaknesses, and important career readiness issues.
+    ใช้เครื่องมือ 'Bag of Words Extractor' ในการสกัดและวิเคราะห์ความถี่ของคำสำคัญจากโปรไฟล์ของผู้เรียน: {learner_profile}
+    โดยมีอาชีพเป้าหมายคือ {target_career}
+    นำสถิติคำสำคัญที่สกัดได้มาร่วมวิเคราะห์จุดแข็ง จุดอ่อน และประเด็นสำคัญเกี่ยวกับความพร้อมในอาชีพ
   expected_output: >
-    A structured summary of the learner profile, strengths, weaknesses,
-    and career readiness issues.
+    สรุปผลการวิเคราะห์โปรไฟล์ผู้เรียนที่รวมผลสถิติจาก Bag-of-Words พร้อมระบุจุดแข็ง จุดอ่อน 
+    และประเด็นความพร้อมในอาชีพอย่างเป็นขั้นตอน (ตอบเป็นภาษาไทย)
   agent: career_profile_analyst
 
 analyze_gap_task:
   description: >
-    Compare the learner's current self-assessment: {self_assessment}
-    with the required qualifications: {required_qualifications}.
-    Identify competency gaps and priority areas.
+    เปรียบเทียบการประเมินตนเองปัจจุบันของผู้เรียน: {self_assessment}
+    กับคุณสมบัติที่จำเป็นสำหรับอาชีพ: {required_qualifications}
+    วิเคราะห์และระบุช่องว่างสมรรถนะ (Competency Gaps) รวมถึงพื้นที่ที่ต้องให้ความสำคัญพัฒนาเร่งด่วน
   expected_output: >
-    A gap analysis table showing required qualifications, current level,
-    target level, gap level, and priority.
+    ตารางวิเคราะห์ช่องว่างคุณสมบัติ (Gap Analysis Table) ที่แสดงคุณสมบัติที่จำเป็น, ระดับปัจจุบัน, 
+    ระดับเป้าหมาย, ระดับช่องว่าง และลำดับความสำคัญ (ตอบเป็นภาษาไทย)
   agent: qualification_gap_analyst
 
 create_development_plan_task:
   description: >
-    Create an individual career development plan for {target_career}
-    based on the learner profile, competency gaps, and development priorities.
+    สร้างแผนพัฒนาอาชีพรายบุคคลสำหรับอาชีพ {target_career}
+    โดยอิงจากโปรไฟล์ผู้เรียน ผลวิเคราะห์ช่องว่างสมรรถนะ และลำดับความสำคัญในการพัฒนา
   expected_output: >
-    A practical development plan with development goals, activities,
-    learning channels, timeline, evidence, and expected outcomes.
+    แผนพัฒนาอาชีพที่นำไปปฏิบัติได้จริง ประกอบด้วยเป้าหมายการพัฒนา, กิจกรรม, ช่องทางการเรียนรู้, 
+    ระยะเวลา, หลักฐานความสำเร็จ และผลลัพธ์ที่คาดหวัง (ตอบเป็นภาษาไทย)
   agent: development_plan_designer
 
 write_final_report_task:
   description: >
-    Write a final report summarizing the career analysis, qualification gap analysis,
-    self-assessment suggestions, and individual development plan.
+    เขียนรายงานฉบับสมบูรณ์สรุปผลภาพรวม ได้แก่ การวิเคราะห์โปรไฟล์ด้วย Bag-of-Words, การวิเคราะห์ช่องว่างคุณสมบัติ, 
+    คำแนะนำจากการประเมินตนเอง และแผนพัฒนาอาชีพรายบุคคล
   expected_output: >
-    A complete report with sections: learner profile, target career,
-    required qualifications, gap analysis, development plan, and recommendations.
+    รายงานฉบับสมบูรณ์ที่จัดหมวดหมู่อย่างเป็นระเบียบ ครบถ้วนด้วยหัวข้อ: โปรไฟล์ผู้เรียน, อาชีพเป้าหมาย, 
+    คุณสมบัติที่จำเป็น, ตารางวิเคราะห์ช่องว่าง, แผนพัฒนาอาชีพ และข้อเสนอแนะเพิ่มเติม (ตอบเป็นภาษาไทย)
   agent: self_assessment_coach
-#```

@@ -1,10 +1,15 @@
 import os
 from crewai import Agent, Crew, Process, Task, LLM
 from crewai.project import CrewBase, agent, crew, task
+from career_plan_agents_classic.tools.bow_tool import extract_bag_of_words  # นำเข้า Bag-of-Words Tool
 
-# ใช้คลาส LLM ของ CrewAI โดยตรง ระบุชื่อโมเดลด้วย prefix "gemini/" 
+# ดึงชื่อโมเดลจาก .env (หากไม่มีจะใช้ gemini-2.0-flash หรือ gemini-1.5-flash ซึ่งเปิดใช้งานได้เสถียร)
+MODEL = os.getenv("MODEL", "gemini/gemini-2.0-flash")
+
+# กำหนดคลาส LLM สำหรับใช้งานร่วมกับ Gemini
 gemini_llm = LLM(
-    model="gemini/gemini-3.5-flash",
+    model=MODEL,
+    temperature=0.3,
 )
 
 @CrewBase
@@ -19,6 +24,7 @@ class CareerPlanAgents:
         return Agent(
             config=self.agents_config["career_profile_analyst"],
             llm=gemini_llm, 
+            tools=[extract_bag_of_words],  # ผูกเครื่องมือ Bag-of-Words เข้ากับ Agent วิเคราะห์โปรไฟล์
             verbose=True,
         )
 
@@ -78,4 +84,5 @@ class CareerPlanAgents:
             tasks=self.tasks,
             process=Process.sequential,
             verbose=True,
+            max_rpm=2,  # ชะลออัตราส่งคำขอเพื่อไม่ให้เกิน Rate Limit ของ Gemini Free Tier
         )
